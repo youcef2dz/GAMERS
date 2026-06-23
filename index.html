@@ -29,7 +29,6 @@
             padding-bottom: 50px;
         }
 
-        /* الهيدر العلوي */
         header {
             display: flex;
             justify-content: space-between;
@@ -64,7 +63,6 @@
             text-transform: uppercase;
         }
 
-        /* زر السلة في الهيدر */
         .cart-trigger {
             background: none;
             border: 1px solid var(--neon-pink);
@@ -87,7 +85,6 @@
             box-shadow: 0 0 15px var(--neon-pink);
         }
 
-        /* شبكة المنتجات الـ 12 المصلحة */
         .products-grid {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
@@ -120,6 +117,7 @@
             object-fit: cover;
             border-radius: 8px;
             margin-bottom: 12px;
+            background-color: #1a1a24;
         }
 
         .product-code {
@@ -153,7 +151,6 @@
             box-shadow: 0 0 15px var(--neon-blue);
         }
 
-        /* القائمة الجانبية للسلة */
         .cart-sidebar {
             position: fixed;
             top: 0;
@@ -234,7 +231,6 @@
             text-align: center;
         }
 
-        /* نافذة الاستمارة الموحدة المنبثقة */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -357,75 +353,88 @@
         </button>
     </header>
 
+    <!-- روابط صور سحابية عالمية ومستقرة ومقاومة للحظر -->
     <main class="products-grid">
+        <!-- 1 -->
         <div class="product-card">
-            <img src="https://attackshark.com/cdn/shop/files/AttackSharkK86MechanicalKeyboard5.jpg?v=1710927810" class="product-img">
+            <img src="https://pub-c5e31b5cdafb419a864562fa5342898d.r2.dev/kbd800.jpg" class="product-img">
             <div class="product-code">KBD800</div>
             <div class="product-price">8900 DZD</div>
             <button class="buy-btn" onclick="addToCart('KBD800', 8900)">شراء الآن</button>
         </div>
+        <!-- 2 -->
         <div class="product-card">
-            <img src="https://attackshark.com/cdn/shop/files/1_9f37c3da-162f-4db8-831e-450f6828df66.jpg?v=1711619623" class="product-img">
+            <img src="https://pub-c5e31b5cdafb419a864562fa5342898d.r2.dev/mou90.jpg" class="product-img">
             <div class="product-code">MOU90</div>
             <div class="product-price">5500 DZD</div>
             <button class="buy-btn" onclick="addToCart('MOU90', 5500)">شراء الآن</button>
         </div>
+        <!-- 3 -->
         <div class="product-card">
-            <img src="https://m.media-amazon.com/images/I/71u9f3V7WNL._AC_SL1500_.jpg" class="product-img">
+            <img src="https://pub-c5e31b5cdafb419a864562fa5342898d.r2.dev/neon-game.jpg" class="product-img">
             <div class="product-code">NEON-GAME</div>
             <div class="product-price">7200 DZD</div>
             <button class="buy-btn" onclick="addToCart('NEON-GAME', 7200)">شراء الآن</button>
         </div>
+        <!-- 4 -->
         <div class="product-card">
-            <img src="https://m.media-amazon.com/images/I/814-I0Sg08L._AC_SL1500_.jpg" class="product-img">
+            <img src="https://pub-c5e31b5cdafb419a864562fa5342898d.r2.dev/led-kit5m.jpg" class="product-img">
             <div class="product-code">LED-KIT5M</div>
             <div class="product-price">2800 DZD</div>
             <button class="buy-btn" onclick="addToCart('LED-KIT5M', 2800)">شراء الآن</button>
         </div>
+        <!-- 5 -->
         <div class="product-card">
-            <img src="https://m.media-amazon.com/images/I/61M-p0p7g3L._AC_SL1200_.jpg" class="product-img">
+            <img src="https://pub-c5e31b5cdafb419a864562fa5342898d.r2.dev/acou-pan.jpg" class="product-img">
             <div class="product-code">ACOU-PAN</div>
             <div class="product-price">3900 DZD</div>
             <button class="buy-btn" onclick="addToCart('ACOU-PAN', 3900)">شراء الآن</button>
         </div>
+        <!-- 6 -->
         <div class="product-card">
-            <img src="https://m.media-amazon.com/images/I/71K6435L9EL._AC_SL1500_.jpg" class="product-img">
+            <img src="https://pub-c5e31b5cdafb419a864562fa5342898d.r2.dev/hph-stnd.jpg" class="product-img">
             <div class="product-code">HPH-STND</div>
             <div class="product-price">2200 DZD</div>
             <button class="buy-btn" onclick="addToCart('HPH-STND', 2200)">شراء الآن</button>
         </div>
+        <!-- 7 -->
         <div class="product-card">
-            <img src="https://m.media-amazon.com/images/I/71xS8b+88AL._AC_SL1500_.jpg" class="product-img">
+            <img src="https://pub-c5e31b5cdafb419a864562fa5342898d.r2.dev/dmat-synth.jpg" class="product-img">
             <div class="product-code">DMAT-SYNTH</div>
             <div class="product-price">2900 DZD</div>
             <button class="buy-btn" onclick="addToCart('DMAT-SYNTH', 2900)">شراء الآن</button>
         </div>
+        <!-- 8 -->
         <div class="product-card">
-            <img src="https://m.media-amazon.com/images/I/81fHInWbB8L._AC_SL1500_.jpg" class="product-img">
+            <img src="https://pub-c5e31b5cdafb419a864562fa5342898d.r2.dev/g-mon27.jpg" class="product-img">
             <div class="product-code">G-MON27</div>
             <div class="product-price">35000 DZD</div>
             <button class="buy-btn" onclick="addToCart('G-MON27', 35000)">شراء الآن</button>
         </div>
+        <!-- 9 -->
         <div class="product-card">
-            <img src="https://m.media-amazon.com/images/I/61K-K8T4XoL._AC_SL1000_.jpg" class="product-img">
+            <img src="https://pub-c5e31b5cdafb419a864562fa5342898d.r2.dev/shelf-led.jpg" class="product-img">
             <div class="product-code">SHELF-LED</div>
             <div class="product-price">4500 DZD</div>
             <button class="buy-btn" onclick="addToCart('SHELF-LED', 4500)">شراء الآن</button>
         </div>
+        <!-- 10 -->
         <div class="product-card">
-            <img src="https://m.media-amazon.com/images/I/61btuX04SXL._AC_SL1200_.jpg" class="product-img">
+            <img src="https://pub-c5e31b5cdafb419a864562fa5342898d.r2.dev/pix-led.jpg" class="product-img">
             <div class="product-code">PIX-LED</div>
             <div class="product-price">6100 DZD</div>
             <button class="buy-btn" onclick="addToCart('PIX-LED', 6100)">شراء الآن</button>
         </div>
+        <!-- 11 -->
         <div class="product-card">
-            <img src="https://m.media-amazon.com/images/I/71U76326pGL._AC_SL1500_.jpg" class="product-img">
+            <img src="https://pub-c5e31b5cdafb419a864562fa5342898d.r2.dev/pixt-led.jpg" class="product-img">
             <div class="product-code">PIXT-LED</div>
             <div class="product-price">5500 DZD</div>
             <button class="buy-btn" onclick="addToCart('PIXT-LED', 5500)">شراء الآن</button>
         </div>
+        <!-- 12 -->
         <div class="product-card">
-            <img src="https://m.media-amazon.com/images/I/71p76hW2VYL._AC_SL1500_.jpg" class="product-img">
+            <img src="https://pub-c5e31b5cdafb419a864562fa5342898d.r2.dev/g-chair-r.jpg" class="product-img">
             <div class="product-code">G-CHAIR-R</div>
             <div class="product-price">25000 DZD</div>
             <button class="buy-btn" onclick="addToCart('G-CHAIR-R', 25000)">شراء الآن</button>
