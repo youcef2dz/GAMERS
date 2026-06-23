@@ -1,20 +1,544 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YOU YOU STORE</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial;background:#050505;color:#fff}
-header{padding:15px 30px;background:#111}.logo{font-size:30px;font-weight:bold}
-.hero{text-align:center;padding:80px 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:20px}
-.card{background:#111;border-radius:12px;overflow:hidden}.card img{width:100%;height:200px;object-fit:cover}
-.info{padding:15px}.price{color:#00e5ff}button{padding:10px 15px}
-#cart{position:fixed;right:20px;bottom:20px;background:#111;padding:10px}
-</style></head><body>
-<header><div class='logo'>YOU YOU STORE</div></header>
-<section class='hero'><h1>LEVEL UP YOUR SETUP</h1></section>
-<div class='grid'>
-<div class='card'><img src='https://picsum.photos/400/300?random=1'><div class='info'><h3>RGB Keyboard</h3><p class='price'>3000 DA</p><button onclick="addToCart('RGB Keyboard')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=2'><div class='info'><h3>Mechanical Keyboard</h3><p class='price'>3500 DA</p><button onclick="addToCart('Mechanical Keyboard')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=3'><div class='info'><h3>Gaming Mouse</h3><p class='price'>4000 DA</p><button onclick="addToCart('Gaming Mouse')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=4'><div class='info'><h3>Wireless Mouse</h3><p class='price'>4500 DA</p><button onclick="addToCart('Wireless Mouse')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=5'><div class='info'><h3>Mouse Pad XL</h3><p class='price'>5000 DA</p><button onclick="addToCart('Mouse Pad XL')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=6'><div class='info'><h3>RGB Mouse Pad</h3><p class='price'>5500 DA</p><button onclick="addToCart('RGB Mouse Pad')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=7'><div class='info'><h3>Gaming Headset</h3><p class='price'>6000 DA</p><button onclick="addToCart('Gaming Headset')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=8'><div class='info'><h3>RGB Headset</h3><p class='price'>6500 DA</p><button onclick="addToCart('RGB Headset')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=9'><div class='info'><h3>LED Strip 5M</h3><p class='price'>7000 DA</p><button onclick="addToCart('LED Strip 5M')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=10'><div class='info'><h3>LED Strip 10M</h3><p class='price'>7500 DA</p><button onclick="addToCart('LED Strip 10M')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=11'><div class='info'><h3>Hexagon Panels</h3><p class='price'>8000 DA</p><button onclick="addToCart('Hexagon Panels')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=12'><div class='info'><h3>Triangle Panels</h3><p class='price'>8500 DA</p><button onclick="addToCart('Triangle Panels')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=13'><div class='info'><h3>Gaming Chair</h3><p class='price'>9000 DA</p><button onclick="addToCart('Gaming Chair')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=14'><div class='info'><h3>Gaming Chair Pro</h3><p class='price'>9500 DA</p><button onclick="addToCart('Gaming Chair Pro')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=15'><div class='info'><h3>Gaming Desk</h3><p class='price'>10000 DA</p><button onclick="addToCart('Gaming Desk')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=16'><div class='info'><h3>Gaming Desk Carbon</h3><p class='price'>10500 DA</p><button onclick="addToCart('Gaming Desk Carbon')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=17'><div class='info'><h3>Monitor Light Bar</h3><p class='price'>11000 DA</p><button onclick="addToCart('Monitor Light Bar')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=18'><div class='info'><h3>Headphone Stand</h3><p class='price'>11500 DA</p><button onclick="addToCart('Headphone Stand')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=19'><div class='info'><h3>Gaming Poster</h3><p class='price'>12000 DA</p><button onclick="addToCart('Gaming Poster')">Add To Cart</button></div></div><div class='card'><img src='https://picsum.photos/400/300?random=20'><div class='info'><h3>Gaming Setup Bundle</h3><p class='price'>12500 DA</p><button onclick="addToCart('Gaming Setup Bundle')">Add To Cart</button></div></div>
-</div><div id='cart'>🛒 <span id='count'>0</span></div>
-<script>
-let count=0;
-function addToCart(n){count++;document.getElementById('count').innerText=count;}
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You you shop - Level Up Your Gaming Room</title>
+    <style>
+        :root {
+            --bg-color: #030305;
+            --card-bg: #0b0b10;
+            --neon-blue: #00d2ff;
+            --neon-pink: #ff007f;
+            --neon-purple: #8a2be2;
+            --text-color: #ffffff;
+            --text-muted: #8e8e9a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            padding-bottom: 50px;
+        }
+
+        /* الهيدر العلوي */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background-color: rgba(3, 3, 5, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .brand {
+            text-align: right;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .sub-logo {
+            font-size: 10px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* زر السلة في الهيدر */
+        .cart-trigger {
+            background: none;
+            border: 1px solid var(--neon-pink);
+            color: var(--neon-pink);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.1);
+        }
+
+        .cart-trigger:hover {
+            background-color: var(--neon-pink);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        /* شبكة المنتجات الـ 12 المصلحة */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+            padding: 40px 4%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1200px) { .products-grid { grid-template-columns: repeat(4, 1fr); } }
+        @media (max-width: 900px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 600px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .product-code {
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .product-price {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .buy-btn {
+            background: none;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 85%;
+        }
+
+        .buy-btn:hover {
+            background-color: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        /* القائمة الجانبية للسلة */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -350px;
+            width: 340px;
+            height: 100%;
+            background-color: var(--card-bg);
+            border-right: 1px solid var(--neon-purple);
+            box-shadow: 5px 0 25px rgba(0,0,0,0.8);
+            z-index: 200;
+            transition: left 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .cart-sidebar.active {
+            left: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--neon-pink);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .cart-items-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(255,255,255,0.02);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .cart-total-section {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 15px;
+        }
+
+        .total-price-box {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 16px;
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        /* نافذة الاستمارة الموحدة المنبثقة */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lead-popup {
+            background-color: var(--card-bg);
+            border: 2px solid var(--neon-purple);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+        }
+
+        .close-popup {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .lead-popup h3 {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .lead-popup p {
+            text-align: center;
+            font-size: 13px;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .form-group {
+            flex: 1;
+        }
+
+        .lead-popup input {
+            width: 100%;
+            padding: 12px;
+            background-color: #12121a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        .lead-popup input:focus {
+            outline: none;
+            border-color: var(--neon-pink);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .setup-guide-section {
+            text-align: center;
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="logo">You you shop</div>
+            <div class="sub-logo">Level Up Your Gaming Room</div>
+        </div>
+        <button class="cart-trigger" onclick="toggleCart(true)">
+            🛒 السلة (<span id="cart-count">0</span>)
+        </button>
+    </header>
+
+    <main class="products-grid">
+        <div class="product-card">
+            <img src="https://attackshark.com/cdn/shop/files/AttackSharkK86MechanicalKeyboard5.jpg?v=1710927810" class="product-img">
+            <div class="product-code">KBD800</div>
+            <div class="product-price">8900 DZD</div>
+            <button class="buy-btn" onclick="addToCart('KBD800', 8900)">شراء الآن</button>
+        </div>
+        <div class="product-card">
+            <img src="https://attackshark.com/cdn/shop/files/1_9f37c3da-162f-4db8-831e-450f6828df66.jpg?v=1711619623" class="product-img">
+            <div class="product-code">MOU90</div>
+            <div class="product-price">5500 DZD</div>
+            <button class="buy-btn" onclick="addToCart('MOU90', 5500)">شراء الآن</button>
+        </div>
+        <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/71u9f3V7WNL._AC_SL1500_.jpg" class="product-img">
+            <div class="product-code">NEON-GAME</div>
+            <div class="product-price">7200 DZD</div>
+            <button class="buy-btn" onclick="addToCart('NEON-GAME', 7200)">شراء الآن</button>
+        </div>
+        <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/814-I0Sg08L._AC_SL1500_.jpg" class="product-img">
+            <div class="product-code">LED-KIT5M</div>
+            <div class="product-price">2800 DZD</div>
+            <button class="buy-btn" onclick="addToCart('LED-KIT5M', 2800)">شراء الآن</button>
+        </div>
+        <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/61M-p0p7g3L._AC_SL1200_.jpg" class="product-img">
+            <div class="product-code">ACOU-PAN</div>
+            <div class="product-price">3900 DZD</div>
+            <button class="buy-btn" onclick="addToCart('ACOU-PAN', 3900)">شراء الآن</button>
+        </div>
+        <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/71K6435L9EL._AC_SL1500_.jpg" class="product-img">
+            <div class="product-code">HPH-STND</div>
+            <div class="product-price">2200 DZD</div>
+            <button class="buy-btn" onclick="addToCart('HPH-STND', 2200)">شراء الآن</button>
+        </div>
+        <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/71xS8b+88AL._AC_SL1500_.jpg" class="product-img">
+            <div class="product-code">DMAT-SYNTH</div>
+            <div class="product-price">2900 DZD</div>
+            <button class="buy-btn" onclick="addToCart('DMAT-SYNTH', 2900)">شراء الآن</button>
+        </div>
+        <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/81fHInWbB8L._AC_SL1500_.jpg" class="product-img">
+            <div class="product-code">G-MON27</div>
+            <div class="product-price">35000 DZD</div>
+            <button class="buy-btn" onclick="addToCart('G-MON27', 35000)">شراء الآن</button>
+        </div>
+        <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/61K-K8T4XoL._AC_SL1000_.jpg" class="product-img">
+            <div class="product-code">SHELF-LED</div>
+            <div class="product-price">4500 DZD</div>
+            <button class="buy-btn" onclick="addToCart('SHELF-LED', 4500)">شراء الآن</button>
+        </div>
+        <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/61btuX04SXL._AC_SL1200_.jpg" class="product-img">
+            <div class="product-code">PIX-LED</div>
+            <div class="product-price">6100 DZD</div>
+            <button class="buy-btn" onclick="addToCart('PIX-LED', 6100)">شراء الآن</button>
+        </div>
+        <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/71U76326pGL._AC_SL1500_.jpg" class="product-img">
+            <div class="product-code">PIXT-LED</div>
+            <div class="product-price">5500 DZD</div>
+            <button class="buy-btn" onclick="addToCart('PIXT-LED', 5500)">شراء الآن</button>
+        </div>
+        <div class="product-card">
+            <img src="https://m.media-amazon.com/images/I/71p76hW2VYL._AC_SL1500_.jpg" class="product-img">
+            <div class="product-code">G-CHAIR-R</div>
+            <div class="product-price">25000 DZD</div>
+            <button class="buy-btn" onclick="addToCart('G-CHAIR-R', 25000)">شراء الآن</button>
+        </div>
+    </main>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>سلة المشتريات 🛒</h3>
+            <button class="close-cart" onclick="toggleCart(false)">×</button>
+        </div>
+        <div class="cart-items-container" id="cartItems">
+            <p style="color: var(--text-muted); text-align: center; margin-top: 30px;">السلة فارغة حالياً</p>
+        </div>
+        <div class="cart-total-section">
+            <div class="total-price-box">
+                <span>المجموع الإجمالي:</span>
+                <span id="cartTotal">0 DZD</span>
+            </div>
+            <button class="checkout-btn" onclick="openLeadFormFromCart()">تأكيد الطلب | الدفع عند الاستلام</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="orderModal">
+        <div class="lead-popup">
+            <button class="close-popup" onclick="closeLeadForm()">×</button>
+            <h3>معلومات التوصيل والدفع</h3>
+            <p>يرجى ملء الاستمارة لإنهاء طلبك وشحنه فوراً</p>
+            
+            <form onsubmit="handleFormSubmit(event)">
+                <div class="form-row">
+                    <div class="form-group"><input type="text" id="firstName" placeholder="الاسم الأول" required></div>
+                    <div class="form-group"><input type="text" id="lastName" placeholder="اللقب" required></div>
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;"><input type="tel" id="phoneNumber" placeholder="رقم الهاتف" required></div>
+                <div class="form-group" style="margin-bottom: 20px;"><input type="text" id="city" placeholder="الولاية والبلدية (المدينة)" required></div>
+                <button type="submit" class="submit-btn">تأكيد الطلب النهائي 🇩🇿</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="setup-guide-section">
+        <h2>ارفع مستوى غرفتك للألعاب في الجزائر!<br>Level Up Your Gaming Room in Algeria!</h2>
+    </section>
+
+    <footer><p>© You you shop - Algeria</p></footer>
+
+    <script>
+        let cart = [];
+        const cartSidebar = document.getElementById('cartSidebar');
+        const orderModal = document.getElementById('orderModal');
+
+        function toggleCart(isOpen) {
+            if(isOpen) cartSidebar.classList.add('active');
+            else cartSidebar.classList.remove('active');
+        }
+
+        function addToCart(code, price) {
+            cart.push({ code, price });
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const container = document.getElementById('cartItems');
+            if(cart.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 30px;">السلة فارغة حالياً</p>`;
+                document.getElementById('cartTotal').innerText = "0 DZD";
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="cart-item">
+                        <span><strong>${item.code}</strong></span>
+                        <span>${item.price} DZD</span>
+                        <span style="color: var(--neon-pink); cursor:pointer;" onclick="removeFromCart(${index})">حذف</span>
+                    </div>`;
+            });
+            container.innerHTML = html;
+            document.getElementById('cartTotal').innerText = total + " DZD";
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function openLeadFormFromCart() {
+            if(cart.length === 0) {
+                alert("سلتك فارغة! يرجى إضافة منتجات أولاً للتمكن من الشراء.");
+                return;
+            }
+            toggleCart(false);
+            orderModal.classList.add('active');
+        }
+
+        function closeLeadForm() {
+            orderModal.classList.remove('active');
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const clientName = document.getElementById('firstName').value;
+            alert('شكراً لك يا ' + clientName + '! تم استقبال طلبيات السلة بنجاح. سنتصل بك هاتفياً فوراً لتأكيد التوصيل للمنزل والدفع عند الاستلام.');
+            cart = [];
+            updateCartUI();
+            closeLeadForm();
+        }
+    </script>
+</body>
+</html>
